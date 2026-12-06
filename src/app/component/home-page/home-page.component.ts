@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, HostBinding, HostListener, Inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostBinding, HostListener, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID, ViewChild, signal } from '@angular/core';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import { Meta } from '@angular/platform-browser';
@@ -36,7 +36,7 @@ export interface AchievementItem {
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.css',
 })
-export class HomePageComponent implements OnInit {
+export class HomePageComponent implements OnInit, AfterViewInit, OnDestroy {
   isBrowser: boolean;
   cssLoader = true;
   ismobilenav = false;
@@ -56,18 +56,34 @@ export class HomePageComponent implements OnInit {
 
   darkMode = signal<boolean>(true); // Dark-first by default
 
+  @ViewChild('cursorGlow') cursorGlow?: ElementRef<HTMLElement>;
+
+  private removeMouseListener?: () => void;
+
   @HostBinding('class.dark') get mode() {
     return this.darkMode();
   }
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private meta: Meta
+    private meta: Meta,
+    private zone: NgZone
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
   projects: ProjectItem[] = [
+    {
+      id: 'clinicdesk',
+      title: 'Clinic Management Software (ClinicDesk)',
+      description: 'Clinic management platform for doctors and front desks with digital prescriptions, a live patient token queue, follow-up reminders, and OPD billing.',
+      productImpact: 'Built a one-screen clinic workflow with prescriptions in seconds, real-time queue updates across devices, and WhatsApp sharing of Rx and receipts.',
+      image: './../../../assets/clinicdesk.png',
+      tags: ['Angular', 'Express.js', 'Prisma', 'Tailwind CSS'],
+      category: 'Full Stack',
+      githubUrl: 'https://github.com/poonam-kumawat',
+      liveUrl: 'https://clinikdesk.vercel.app/'
+    },
     {
       id: 'vichar',
       title: 'A Modern Blogging Platform (Vichar-IT)',
@@ -77,7 +93,7 @@ export class HomePageComponent implements OnInit {
       tags: ['Angular', 'Express.js', 'MongoDB', 'Tailwind CSS'],
       category: 'Full Stack',
       githubUrl: 'https://github.com/poonam-kumawat/Vichar-frontend',
-      liveUrl: 'https://vichar-notes.vercel.app/'
+      liveUrl: 'https://vichar-it.vercel.app/'
     },
     {
       id: 'zest',
@@ -265,6 +281,29 @@ export class HomePageComponent implements OnInit {
     }
   }
 
+  ngAfterViewInit() {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    // Move the cursor glow outside Angular so mouse moves don't trigger change detection
+    this.zone.runOutsideAngular(() => {
+      const onMove = (event: MouseEvent) => {
+        const glow = this.cursorGlow?.nativeElement;
+        if (glow) {
+          glow.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+          glow.style.opacity = '1';
+        }
+      };
+      window.addEventListener('mousemove', onMove, { passive: true });
+      this.removeMouseListener = () => window.removeEventListener('mousemove', onMove);
+    });
+  }
+
+  ngOnDestroy() {
+    this.removeMouseListener?.();
+  }
+
   toggleDarkMode() {
     const nextState = !this.darkMode();
     this.darkMode.set(nextState);
@@ -326,13 +365,49 @@ export class HomePageComponent implements OnInit {
     this.ismobilenav = !this.ismobilenav;
   }
 
-  copyEmail() {
+  copyEmail(event?: MouseEvent) {
     if (this.isBrowser) {
       navigator.clipboard.writeText('mailpoonam2002@gmail.com');
+      if (event) {
+        this.burstConfetti(event.clientX, event.clientY);
+      }
       this.copiedEmail = true;
       setTimeout(() => {
         this.copiedEmail = false;
       }, 2500);
+    }
+  }
+
+  // Small dependency-free confetti burst from the given screen point
+  private burstConfetti(x: number, y: number) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const colors = ['#C084FC', '#A855F7', '#7E22CE', '#E9D5FF', '#6366F1', '#34D399'];
+    for (let i = 0; i < 36; i++) {
+      const piece = document.createElement('span');
+      const size = 6 + Math.random() * 6;
+      Object.assign(piece.style, {
+        position: 'fixed',
+        left: `${x}px`,
+        top: `${y}px`,
+        width: `${size}px`,
+        height: `${size * 0.4}px`,
+        background: colors[i % colors.length],
+        borderRadius: '2px',
+        pointerEvents: 'none',
+        zIndex: '60',
+      });
+      document.body.appendChild(piece);
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 60 + Math.random() * 110;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance - 60;
+      piece.animate([
+        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy + 140}px) rotate(${Math.random() * 720 - 360}deg)`, opacity: 0 },
+      ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)' }).onfinish = () => piece.remove();
     }
   }
 
