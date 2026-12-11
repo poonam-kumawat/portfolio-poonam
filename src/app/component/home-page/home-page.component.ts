@@ -74,6 +74,17 @@ export class HomePageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   projects: ProjectItem[] = [
     {
+      id: 'karobar',
+      title: 'Billing & Stock Software for Tile Dealers (Karobar)',
+      description: 'Multi-tenant SaaS for tile, marble, granite and sanitaryware dealers with batch & shade-wise stock, a sq.ft-to-box calculator, WhatsApp quotations, GST invoices, and subscription plans with Razorpay payments.',
+      productImpact: 'Built a counter-first quote-to-invoice flow in one click that flags mixed-shade batches before billing, with plan-based feature gating and auto-activating online payments.',
+      image: './../../../assets/karobar.png',
+      tags: ['Angular', 'Express.js', 'Prisma', 'PostgreSQL', 'Razorpay'],
+      category: 'Full Stack',
+      githubUrl: 'https://github.com/poonam-kumawat',
+      liveUrl: 'https://tile-karobar.vercel.app/'
+    },
+    {
       id: 'clinicdesk',
       title: 'Clinic Management Software (ClinicDesk)',
       description: 'Clinic management platform for doctors and front desks with digital prescriptions, a live patient token queue, follow-up reminders, and OPD billing.',
