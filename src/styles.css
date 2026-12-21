@@ -3,133 +3,147 @@
 @tailwind utilities;
 
 @layer base {
+  /* Accent tokens (RGB channels) for the active profile */
+  :root,
+  [data-profile='engineering'] {
+    --accent-50: 239 243 255;
+    --accent-100: 221 230 255;
+    --accent-500: 61 99 221;
+    --accent-600: 47 80 194;
+    --accent-700: 38 63 153;
+  }
+
+  [data-profile='product'] {
+    --accent-50: 245 241 255;
+    --accent-100: 233 225 255;
+    --accent-500: 122 90 240;
+    --accent-600: 100 66 216;
+    --accent-700: 79 51 174;
+  }
+
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  
+
   body {
-    font-family: 'Inter', sans-serif;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #FAF8F4;
+    color: #1F1D24;
+    overflow-x: hidden;
   }
 
-  /* Custom lavender scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #0B0B12;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #A855F7;
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #C084FC;
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+    letter-spacing: -0.02em;
   }
 
-  .light ::-webkit-scrollbar-track {
-    background: #F8F9FC;
+  ::selection {
+    background: #E9E1FF;
+    color: #1F1D24;
   }
-  .light ::-webkit-scrollbar-thumb {
-    background: #D8B4FE;
-  }
-  .light ::-webkit-scrollbar-thumb:hover {
-    background: #A855F7;
+
+  :focus-visible {
+    outline: 2px solid #6442D8;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
-@layer utilities {
-  /* Rich Lavender Glassmorphic Surfaces */
-  .glass-card {
-    background: rgba(19, 15, 30, 0.7);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(192, 132, 252, 0.15);
+@layer components {
+  /* Page-width container with a 16px gutter on phones */
+  .container-page {
+    @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
   }
 
-  .glass-card-hover {
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .glass-card-hover:hover {
-    background: rgba(28, 20, 48, 0.85);
-    border-color: rgba(192, 132, 252, 0.45);
-    box-shadow: 0 14px 36px -10px rgba(168, 85, 247, 0.3);
-    transform: translateY(-5px);
+  .section {
+    @apply py-16 sm:py-24;
   }
 
-  /* Light mode lavender glass */
-  .light .glass-card {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(192, 132, 252, 0.25);
-    box-shadow: 0 4px 24px -2px rgba(168, 85, 247, 0.08);
-    color: #1e293b;
-  }
-  
-  .light .glass-card-hover:hover {
-    background: rgba(255, 255, 255, 0.98);
-    border-color: rgba(168, 85, 247, 0.55);
-    box-shadow: 0 14px 34px -8px rgba(168, 85, 247, 0.22);
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
   }
 
-  /* Gradient text */
-  .text-gradient-purple {
-    background: linear-gradient(135deg, #E9D5FF 0%, #C084FC 50%, #A855F7 100%);
+  .card-hover {
+    @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 ease-out;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-ink-soft hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border border-line bg-white text-ink hover:border-ink/30 hover:-translate-y-0.5;
+  }
+
+  .btn-eng {
+    @apply btn bg-eng-600 text-white hover:bg-eng-700 hover:-translate-y-0.5;
+  }
+
+  .btn-pm {
+    @apply btn bg-pm-600 text-white hover:bg-pm-700 hover:-translate-y-0.5;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent-600 text-white hover:bg-accent-700 hover:-translate-y-0.5;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink-soft;
+  }
+
+  .text-brand-gradient {
+    background: linear-gradient(100deg, #2F50C2 0%, #6442D8 100%);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .light .text-gradient-purple {
-    background: linear-gradient(135deg, #7E22CE 0%, #9333EA 50%, #6B21A8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .lavender-glow {
-    box-shadow: 0 0 25px rgba(192, 132, 252, 0.35);
+    background-clip: text;
+    color: transparent;
   }
 }
 
-/* Floating animation for 3D avatar */
-@keyframes float3D {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
+/* Content fade when the profile switches (the wrapper is re-created per profile) */
+.profile-swap {
+  animation: profile-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.animate-avatar-float {
-  animation: float3D 5.5s ease-in-out infinite;
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.06);
+@keyframes profile-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 
-.animate-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
+/* Scroll reveal, driven by RevealDirective. Content stays visible without JS. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Continuous scroll line indicator */
-.scroll-progress-line {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #C084FC 0%, #A855F7 50%, #6366F1 100%);
-  z-index: 100;
-  transition: width 0.1s ease-out;
-  box-shadow: 0 0 10px rgba(192, 132, 252, 0.8);
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

@@ -1,30 +1,42 @@
-import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
-import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HomePageComponent } from './component/home-page/home-page.component';
-import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
-import { CssLoaderComponent } from './component/css-loader/css-loader.component';
-import { NgxTypedJsModule } from 'ngx-typed-js';
-import { AnimatedBgComponent } from './component/animated-bg/animated-bg.component';
+import { SiteFooterComponent } from './layout/site-footer.component';
+import { SiteHeaderComponent } from './layout/site-header.component';
+import { CaseStudyComponent } from './pages/case-study/case-study.component';
+import { PortfolioComponent } from './pages/portfolio/portfolio.component';
+import { CaseStudyCardComponent } from './shared/case-study-card.component';
+import { CaseStudyFeatureComponent } from './shared/case-study-feature.component';
+import { ExperienceTimelineComponent } from './shared/experience-timeline.component';
+import { IconComponent } from './shared/icon.component';
+import { KeyedDirective } from './shared/keyed.directive';
+import { ProfileSwitcherComponent } from './shared/profile-switcher.component';
+import { ProjectCardComponent } from './shared/project-card.component';
+import { ResumeButtonComponent } from './shared/resume-button.component';
+import { RevealDirective } from './shared/reveal.directive';
+import { SectionHeaderComponent } from './shared/section-header.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    HomePageComponent,
-    CssLoaderComponent,
-    AnimatedBgComponent,
+    SiteHeaderComponent,
+    SiteFooterComponent,
+    PortfolioComponent,
+    CaseStudyComponent,
+    IconComponent,
+    ProfileSwitcherComponent,
+    RevealDirective,
+    KeyedDirective,
+    SectionHeaderComponent,
+    ResumeButtonComponent,
+    ExperienceTimelineComponent,
+    ProjectCardComponent,
+    CaseStudyCardComponent,
+    CaseStudyFeatureComponent,
   ],
-  imports: [
-    BrowserModule,
-    FormsModule,
-    AppRoutingModule,
-    NgxExtendedPdfViewerModule,
-    NgxTypedJsModule,
-  ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [BrowserModule, AppRoutingModule],
   providers: [provideClientHydration()],
   bootstrap: [AppComponent],
 })

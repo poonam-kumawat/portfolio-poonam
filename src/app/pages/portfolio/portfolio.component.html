@@ -1,0 +1,177 @@
+<!-- Home -->
+<section id="home" class="relative overflow-hidden pt-36 md:pt-28 lg:pt-32">
+  <div aria-hidden="true" class="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent-100/60 blur-3xl transition-colors duration-500"></div>
+
+  <div class="container-page relative grid items-center gap-12 pb-20 lg:grid-cols-[1.4fr_1fr] lg:gap-16 lg:pb-28">
+    <div *appKeyed="profile.current()" class="profile-swap">
+      <p class="eyebrow"><span class="h-2 w-2 rounded-full bg-accent-500"></span>{{ me.name }} · {{ profile.content().switchLabel }}</p>
+      <h1 class="mt-6 text-[2.4rem] font-extrabold leading-[1.08] text-ink sm:text-5xl lg:text-[3.5rem]">
+        {{ profile.content().headline.lead }}<span class="font-serif font-medium italic text-accent-600">{{ profile.content().headline.accent }}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{{ profile.content().intro }}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <app-resume-button [path]="profile.current()" />
+        <a [routerLink]="['/', profile.current()]" fragment="contact" class="btn-outline">Get in touch</a>
+      </div>
+    </div>
+
+    <figure class="relative mx-auto w-full max-w-[19rem] lg:max-w-sm">
+      <div class="overflow-hidden rounded-[2rem] border border-line bg-white shadow-lift">
+        <img src="assets/3d/avatar-laptop.png" alt="Illustrated portrait of Poonam Kumawat holding a laptop" width="1024" height="1024"
+          fetchpriority="high" class="aspect-[4/5] w-full object-cover object-top" />
+      </div>
+      <figcaption class="absolute -bottom-5 left-4 right-4 rounded-2xl border border-line bg-white/95 p-4 shadow-card backdrop-blur">
+        <p class="font-serif text-[15px] italic leading-snug text-ink">{{ me.tagline }}</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- About (shared) -->
+<section id="about" class="section border-t border-line bg-white">
+  <div class="container-page grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
+    <app-section-header number="01" eyebrow="About" title="About me" />
+    <p class="font-serif text-2xl leading-relaxed text-ink sm:text-[1.75rem]" appReveal>{{ me.about }}</p>
+  </div>
+</section>
+
+<!-- Experience (one timeline, lens decides emphasis) -->
+<section id="experience" class="section border-t border-line">
+  <div class="container-page grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <app-section-header number="02" eyebrow="Experience" [title]="profile.content().experienceTitle" [lens]="lensName()" />
+    </div>
+    <app-experience-timeline *appKeyed="profile.current()" class="profile-swap" [entries]="experience" [lens]="profile.current()" />
+  </div>
+</section>
+
+<!-- Work (engineering projects or product case studies, never mixed) -->
+<section id="work" class="section border-t border-line bg-white">
+  <div class="container-page">
+    <div *appKeyed="profile.current()" class="profile-swap">
+      <app-section-header number="03" eyebrow="Work" [title]="profile.content().work.title" [intro]="profile.content().work.intro"
+        [lens]="lensName()" />
+
+      <ng-container *ngIf="profile.current() === 'engineering'; else caseStudyList">
+        <div class="mt-14 space-y-20">
+          <app-project-card *ngFor="let project of featuredProjects; let odd = odd" [project]="project" [reverse]="odd" appReveal />
+        </div>
+
+        <div class="mt-24">
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-muted" appReveal>More projects</p>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <a *ngFor="let project of otherProjects; let i = index" [href]="project.liveUrl" target="_blank" rel="noopener"
+              class="group overflow-hidden rounded-2xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift"
+              appReveal [revealDelay]="i * 80">
+              <img [src]="project.image" [alt]="project.name + ' screenshot'" loading="lazy" decoding="async"
+                class="aspect-[16/10] w-full border-b border-line object-cover object-top" />
+              <div class="p-5">
+                <p class="flex items-center justify-between gap-3 font-semibold text-ink">
+                  {{ project.name }}
+                  <app-icon name="arrow-up-right" class="h-4 w-4 text-ink-muted transition group-hover:text-accent-700" />
+                </p>
+                <p class="mt-1 text-sm leading-relaxed text-ink-soft">{{ project.description }}</p>
+                <p class="mt-3 font-mono text-xs text-ink-muted">{{ project.tags.join(' · ') }}</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #caseStudyList>
+        <div class="mt-14 space-y-20">
+          <app-case-study-feature *ngFor="let study of caseStudies; let i = index; let odd = odd" [study]="study" [index]="i"
+            [reverse]="odd" appReveal />
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</section>
+
+<!-- Skills (lens-filtered) -->
+<section id="skills" class="section border-t border-line">
+  <div class="container-page grid gap-10 lg:grid-cols-[0.8fr_1.6fr]">
+    <app-section-header number="04" eyebrow="Skills" [title]="profile.current() === 'engineering' ? 'Technical Skills' : 'Product Skills'"
+      [lens]="lensName()" />
+    <dl *appKeyed="profile.current()" class="profile-swap divide-y divide-line border-y border-line">
+      <div *ngFor="let group of profile.content().skills" class="grid gap-3 py-6 sm:grid-cols-[10rem_1fr] sm:items-center">
+        <dt class="text-sm font-semibold text-ink">{{ group.title }}</dt>
+        <dd class="flex flex-wrap gap-2">
+          <span *ngFor="let skill of group.skills"
+            class="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-ink-soft transition hover:border-accent-500/40 hover:text-ink">{{ skill }}</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Education & achievements (shared) -->
+<section id="education" class="section border-t border-line bg-white">
+  <div class="container-page">
+    <app-section-header number="05" eyebrow="Education" title="Education & Achievements" />
+    <div class="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div appReveal>
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Education</p>
+        <ul class="mt-4 divide-y divide-line border-y border-line">
+          <li *ngFor="let item of education" class="flex items-start justify-between gap-6 py-5">
+            <div>
+              <p class="font-semibold text-ink">{{ item.degree }}</p>
+              <p class="mt-1 text-sm text-ink-muted">{{ item.institution }} · {{ item.period }}</p>
+            </div>
+            <span class="shrink-0 font-mono text-sm font-medium text-ink">{{ item.score }}</span>
+          </li>
+        </ul>
+      </div>
+      <div appReveal [revealDelay]="100">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Achievements</p>
+        <ul class="mt-4 divide-y divide-line border-y border-line">
+          <li *ngFor="let item of achievements" class="py-5">
+            <p class="font-semibold text-ink">{{ item.title }}</p>
+            <p class="mt-1 text-sm text-ink-muted">{{ item.detail }}</p>
+            <p *ngIf="item.note" class="mt-2 inline-flex items-center gap-1.5 text-xs text-ink-muted">
+              <app-icon name="globe" class="h-3.5 w-3.5" />{{ item.note }}
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact (shared) -->
+<section id="contact" class="section border-t border-line">
+  <div class="container-page">
+    <app-section-header number="06" eyebrow="Contact" title="Let's Connect and Build Something Meaningful." />
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16" appReveal>
+      <div>
+        <p class="text-sm text-ink-muted">Email is the best way to reach me.</p>
+        <a [href]="'mailto:' + me.email" class="mt-2 block break-all font-heading text-2xl font-bold text-ink underline decoration-accent-500/40 decoration-2 underline-offset-8 hover:decoration-accent-500 sm:text-4xl">
+          {{ me.email }}</a>
+        <button type="button" (click)="copyEmail()" class="btn-outline mt-6">
+          <app-icon [name]="copied() ? 'check' : 'copy'" class="h-4 w-4" />
+          <span aria-live="polite">{{ copied() ? 'Copied' : 'Copy address' }}</span>
+        </button>
+        <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+          <li *ngFor="let social of socials">
+            <a [href]="social.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
+              <img [src]="social.icon" alt="" class="h-4 w-4" />{{ social.label }}
+            </a>
+          </li>
+          <li>
+            <a [href]="siteUrl" class="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
+              <app-icon name="globe" class="h-4 w-4" />Portfolio
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="lg:border-l lg:border-line lg:pl-16">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-muted">Resumes</p>
+        <div class="mt-4 flex flex-col items-start gap-3">
+          <app-resume-button path="engineering" [variant]="profile.current() === 'engineering' ? 'solid' : 'outline'" />
+          <app-resume-button path="product" [variant]="profile.current() === 'product' ? 'solid' : 'outline'" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
