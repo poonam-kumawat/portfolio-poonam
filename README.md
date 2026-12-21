@@ -25,3 +25,14 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+## Editing content
+
+All site copy lives in `src/app/data/`:
+
+- `profiles.data.ts` — what the Software Engineer / Product Management switch changes: headline, intro, work and skills
+- `experience.data.ts` — the single experience timeline, with separate engineering and product points per entry
+- `site.data.ts` — shared details: about text, navigation, contact links, resume files, education, achievements
+- `engineering.data.ts` / `product.data.ts` — experience, projects, skills
+- `case-studies.data.ts` — product case studies. To publish one, fill in its `sections`, set `status: 'published'`,
+  and add a new case study's URL to `prerender-routes.txt` and `src/sitemap.xml`.

@@ -1,0 +1,8 @@
+/
+/engineering
+/product
+/about
+/contact
+/product/case-studies/fintech-onboarding
+/product/case-studies/ecommerce-checkout
+/product/case-studies/ai-developer-productivity

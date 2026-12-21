@@ -24,7 +24,10 @@
           "builder": "@angular-devkit/build-angular:application",
           "options": {
             "allowedCommonJsDependencies": [
-              "lodash","file-saver","lodash.throttle","lodash.debounce"
+              "lodash",
+              "file-saver",
+              "lodash.throttle",
+              "lodash.debounce"
             ],
             "outputPath": "dist/poonam-kumawat",
             "index": "src/index.html",
@@ -36,26 +39,21 @@
             "assets": [
               "src/favicon.ico",
               "src/assets",
-              {
-                "glob": "**/*",
-                "input": "node_modules/ngx-extended-pdf-viewer/assets/",
-                "output": "/assets/"
-              }
+              "src/robots.txt",
+              "src/sitemap.xml"
             ],
             "styles": [
-              "src/styles.css",
-              "node_modules/aos/dist/aos.css"
+              "src/styles.css"
             ],
-            "scripts": [
-              "node_modules/aos/dist/aos.js",
-              "node_modules/jquery/dist/jquery.min.js"
-            ],
+            "scripts": [],
             "server": "src/main.server.ts",
-            "prerender": true,
+            "prerender": {
+              "discoverRoutes": true,
+              "routesFile": "prerender-routes.txt"
+            },
             "ssr": {
               "entry": "server.ts"
             }
-            
           },
           "configurations": {
             "production": {
